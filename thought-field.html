@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thought Field — Jordan Bruner</title>
+<script>if(window.name==="thoughtfield-embed"||location.hash==="#embed"||new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, speculative, nocturnal
+   IDEA: a slice through a higher-dimensional medium; the cursor is a mind sitting in it
+   PICTURE: a full-screen cloth of ~650k glowing particles moving as one connected sheet
+   COLOUR and TYPE: near-black void, pale cyan-violet light; thin mono for words, italic serif for phrases
+   LAYOUT: nothing but the field; pieces of ideas gather only where the cursor rests, and never assemble */
+html,body{margin:0;background:#03040a}
+html.embed,html.embed body{height:100%;overflow:hidden}
+#field{position:relative;height:100svh;overflow:hidden;cursor:none}
+html.embed #field{height:100vh}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#layer{position:absolute;inset:0;pointer-events:none}
+.frag{position:absolute;left:0;top:0;white-space:nowrap;font:300 13px/1 "IBM Plex Mono",ui-monospace,monospace;color:#d6ecff;opacity:0;filter:blur(6px);
+  transition:opacity 1.6s ease,filter 1.6s ease,transform 3s cubic-bezier(.2,.7,.2,1);text-shadow:0 0 3px #02030a,0 0 10px #02030a,0 0 18px rgba(2,3,10,.8)}
+.frag.on{opacity:.92;filter:blur(0)}
+.frag.phrase{font:italic 400 19px/1.1 "Cormorant Garamond",Georgia,serif;color:#e8f0ff}
+.frag.out{opacity:0;filter:blur(8px)}
+.drift{position:absolute;left:0;top:0;white-space:nowrap;font:300 11px/1 "IBM Plex Mono",ui-monospace,monospace;color:#9fb8ff;opacity:0;
+  filter:blur(3px);transition:opacity 3s ease,filter 3s ease;will-change:transform}
+.drift.on{opacity:.28;filter:blur(.4px)}
+#mind{position:absolute;left:0;top:0;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(235,245,255,.9);
+  box-shadow:0 0 8px rgba(170,215,255,.6);pointer-events:none;transition:opacity 1.2s}
+#mind.rest{opacity:.35}
+#hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:300 13px "IBM Plex Mono",monospace;color:rgba(200,220,255,.45);transition:opacity 2s}
+/* full page: way back, and the essay below */
+#back{position:absolute;left:24px;top:22px;font:300 12px "IBM Plex Mono",monospace;color:rgba(200,220,255,.55);text-decoration:none;cursor:pointer;z-index:2}
+#back:hover{color:#e8f0ff}
+#down{position:absolute;right:24px;bottom:26px;font:300 12px "IBM Plex Mono",monospace;color:rgba(200,220,255,.4);text-decoration:none;cursor:pointer;z-index:2}
+#down:hover{color:#e8f0ff}
+#enter{display:none;position:absolute;right:18px;top:12px;font:300 11px "IBM Plex Mono",monospace;color:rgba(200,220,255,.5)}
+html.embed #enter{display:block}
+html.embed #back,html.embed #down,html.embed #essay{display:none}
+html.embed #hint{bottom:14px;font-size:11px;display:none}
+html.embed #hint.err{display:block}
+#essay{max-width:680px;margin:0 auto;padding:120px 24px 160px;color:#d6e2f5;font:400 20px/1.7 "Cormorant Garamond",Georgia,serif}
+#essay .kicker{font:300 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(200,220,255,.5)}
+#essay h1{font:italic 400 clamp(40px,7vw,64px)/1.05 "Cormorant Garamond",Georgia,serif;margin:14px 0 28px;color:#e8f0ff}
+#essay .byline{font:300 12px "IBM Plex Mono",monospace;color:rgba(200,220,255,.5);margin-bottom:56px}
+#essay h2{font:italic 400 clamp(26px,3.6vw,32px)/1.2 "Cormorant Garamond",Georgia,serif;color:#e8f0ff;margin:64px 0 18px}
+#essay p{margin:0 0 1.1em}
+#essay .refs{list-style:none;padding:0;margin:0;font:300 13px/1.65 "IBM Plex Mono",monospace;color:rgba(214,226,245,.7)}
+#essay .refs li{margin:0 0 14px;padding-left:2em;text-indent:-2em}
+#essay .refs em{font-style:italic}
+#essay a{color:#9fb8ff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="field">
+<canvas id="c"></canvas>
+<div id="layer"></div>
+<div id="mind"></div>
+<div id="hint">hold still</div>
+<a id="back" href="index.html">&larr; jordan bruner</a>
+<a id="down" href="#essay">the essay &darr;</a>
+<div id="enter">click to enter &rarr;</div>
+</section>
+<article id="essay">
+  <div class="kicker">Dec 7, 2026</div>
+  <h1>The Mind as a Cross-Section</h1>
+  <div class="byline">Jordan Bruner</div>
+  <h2>Introduction</h2>
+  <p>People describe ideas as something that pops into their head, and that phrasing has always stood out to me. If it is true that a thought did not exist in your mind a moment before, it seems fair to ask where it came from. My theory is that consciousness and thought are not produced by the brain alone. They are the part of a higher-dimensional space that intersects with the three dimensions of space and one of time that we can perceive. What we experience as a thought could be a cross-section of something much larger, and the brain is the place where that space meets matter.</p>
+  <p>This is a speculative theory, but it grows out of the ideas we covered in this class (Many Minds: Intelligence in Complex Systems), and it tries to answer the course's central question of how one might define the mind. Under this theory, a mind is not a thing contained in a body. It is the meeting point between a body and a space that already holds the information our thoughts are made from, and that space has a motion of its own.</p>
+  <h2>Where Ideas Come From</h2>
+  <p>The starting point of the theory is that the “information” our thoughts are built from already exists before anyone receives it. By “information,” I mean whatever exists in this space before it reaches a mind. An “idea” is what the brain makes once that information arrives, so ideas are a product of our brains, while the information behind them is not. The person who has an idea does not invent what it is made of. They receive it, and their brain shapes it into something they can think with.</p>
+  <p>This is close to Plato's view that ideas exist independently of us and that learning is a kind of recognition, though Plato placed those ideas in an unchanging realm. I think of the space this information exists in as something that “moves.” By this I don't mean motion through three-dimensional space. The pieces of information in the realm shift in relation to one another, the way particles in a field affect the particles around them. To us, that motion would seem to happen through space and time at once. Within the realm itself, it simply moves.</p>
+  <p>In "Mathematical Creation" (1908), Henri Poincaré describes working for weeks on a problem in mathematics without success, then setting it aside to go on a geological excursion. As he stepped onto a bus, the solution came to him all at once, with complete certainty, while he was thinking about something else entirely. He explains this as the result of unconscious work going on in the background, but what interests me is how he describes the experience itself. The idea did not feel built step by step. It arrived whole, as if it had been waiting.</p>
+  <p>Many artists and scientists describe ideas this way, and I think the common explanation, that the brain was sub-consciously assembling it the whole time, is only part of the story.</p>
+  <h2>The Brain as a Point of Contact</h2>
+  <p>If our thoughts are built from information that comes from outside, the brain's role is to receive that information and shape it. This is not a new idea. In his lecture <em>Human Immortality</em> (1898), William James argues that the brain might have a transmissive function rather than a productive one. He compares it to a prism or a stained-glass window, which shapes and limits the light passing through it without creating any. Henri Bergson, whom we read about in the lesson on morphic resonance, held a similar view in <em>Matter and Memory</em>, describing the brain as a kind of filter that selects what is useful for action. In his view, memories are not stored in the brain at all.</p>
+  <p>What I want to add is a reason why we only ever experience part of this. Edwin Abbott's <em>Flatland</em> (1884) describes a world of two-dimensional beings visited by a sphere. As the sphere passes through their plane, they only see a circle that appears from nothing, grows, shrinks and disappears. They cannot perceive the sphere as it is, only the slice where it meets their world. I think thought works in a similar way. A higher-dimensional space intersects with ours, and the brain is where that intersection becomes something we can experience.</p>
+  <p>This also has some precedent in neuroscience. J. R. Smythies, a neuroscientist and psychiatrist, proposed in "Space, Time and Consciousness" (2003) that conscious experience might occupy a space of its own, separate from physical space, and that the two could be connected through extra dimensions. His version is more cautious than mine, but it shows that the idea of consciousness having a dimensional location has been taken seriously by people who study the brain.</p>
+  <h2>What Decides Which Ideas Arrive</h2>
+  <p>If all of this information already exists, there has to be something that determines which pieces reach which person. I think two things are involved. The first is the person's own conscious and subconscious thought, which works like a kind of tuning. Poincaré received information about mathematics because he had spent weeks with his attention on mathematics, so what reached him was not random. What a mind focuses on, and what it has absorbed over a lifetime, decides what it is able to receive.</p>
+  <p>The second is that the space itself moves. Whether that movement comes from its own physics or from some other force, information does not stay in one place waiting to be found. It shifts and passes within reach of different minds at different times. From our side, this movement can look like it has a mind of its own, the same way a starling murmuration or a slime mould's network looks intentional even though it comes from underlying rules. The appearance of intention does not require an intention behind it (but it would also be foolish to assume that it indeed does not have one).</p>
+  <p>This would explain something I came across while reading about the history of science. Robert Merton, a sociologist, wrote about "multiples" in his paper "Singletons and Multiples in Scientific Discovery" (1961), which are discoveries made independently by different people at around the same time. Newton and Leibniz both developed calculus, and Darwin and Wallace both arrived at natural selection, without working together. Merton saw these as evidence that discoveries become possible once the surrounding knowledge is "ready". My theory reads them slightly differently. Within the realm, these people's minds were in the same "location" at the same “time.” By “time” here I mean the realm's own sequence of change, which does not have to line up with time as we experience it. Because their minds were in the same place, the same information reached all of them at once.</p>
+  <h2>Beyond Thought: How Matter Organizes Itself</h2>
+  <p>I don't think this applies only to thoughts. There is still an open question of how cells know how to organize themselves into a body, which came up in the lesson on morphic resonance as the blueprint problem. Genes describe which proteins a cell makes, but not the overall shape it should help build. Michael Levin's work on bioelectric patterns, which we looked at in the lesson on mind being older than the brain, suggests that the body carries information about form that is not stored in any single place. Planarian worms regrow entire heads, and caterpillar memories can survive metamorphosis even as most of the nervous system is rebuilt.</p>
+  <p>In my journal I argued against Sheldrake's explanation for this. I don't think forms repeat because nature remembers them. Some arrangements are simply the most stable way for matter to exist under the same physical laws, as D'Arcy Thompson showed with honeycombs and soap bubbles. That still fits with this theory. The same higher-dimensional space could hold both the information behind our thoughts and the information that organizes matter, either as two related dimensions or as different kinds of information within one. Physical laws would then be part of the structure of that space, and stable forms would be the places where it most easily meets our world. In short, minds might not be the only things that the space interacts with.</p>
+  <p>This also connects to my first journal entry, where I wrote that intelligence might be layers of simple reactions to inputs. I still think that is how a mind looks from inside our dimensions. The layers of reaction are the visible part of the process, the circle in <em>Flatland</em>. What I am adding is that the input does not only come from the physical environment. Some of it comes from a space we cannot see.</p>
+  <h2>Recognizing Other Minds</h2>
+  <p>Under this theory, anything that interacts with the higher-dimensional space has some form of mind (anything that interacts back with the space has consciousness), whether it is a person, a cell or a flock. Minds differ in how they are tuned, meaning what part of the space they can reach and how much of it comes through. A human mind is tuned by language, memory and attention, so what it receives becomes ideas. A cell is tuned by its chemistry and electrical patterns, so what it receives shows up as organization. My own mind is the same kind of thing as these, with a different shape of contact.</p>
+  <p>Judging the state of such minds is difficult, and I think we should be careful about the way we try. Michael Levin describes mind-blindness, our habit of missing intelligence that does not look like ours. If we judge other minds by how closely they resemble a human one, we will only find ourselves. A better test is what changes in a system when something arrives that it could not have produced from its inputs alone: a sudden insight, a form that rebuilds itself, a group moving together in a way none of its members planned.</p>
+  <p>This also raises the question of what higher intelligence might be. Most of the time, we access information by “fetching” it, meaning a mind waits for information within its reach and takes in what arrives. What if the key to higher intelligence is learning to reach beyond fetching, and to navigate the realm itself? Navigating would mean moving one's own mind toward information instead of waiting for information to move toward it. That might be why people who are extremely good at pattern recognition seem to be the smartest among us. Their minds may sub-consciously or consciously understand how the realm is arranged, and know where to reach.</p>
+  <p>There is one rule I think holds no matter how well a mind navigates. The information in the realm cannot be changed, at least not by lower-dimensional beings such as ourselves. A mind can move through the realm, receive information, and shape it into ideas on its own side, but the information itself stays as it is. This is also why two people can receive the same information and still come away with different ideas. The difference is in each brain, and the source stays the same.</p>
+  <p>I also want to avoid describing the higher dimension too clearly. Comparing it to anything familiar, like a library of ideas or a computer's code, would make it easier to picture but would almost certainly be wrong, in the same way the Flatlanders could only describe the sphere as a strange circle. An important part of this theory is admitting that we can only see a slice.</p>
+  <h2>The Art Piece</h2>
+  <p>The art piece is an interactive, abstract visualization of this space. The screen is filled with hundreds of thousands of small glowing particles that represent singular “bits” of information. No particle moves independently, and no particle is in charge, but the field folds and ripples in a way that can look deliberate. This is the motion of the space itself.</p>
+  <p>The viewer's cursor represents where their mind sits within it. When the cursor stays still, the space around it slowly shifts, and pieces of information begin to gather nearby, single words first and then short phrases. They never come together into a complete statement, because the space only holds pieces. Assembling them into a thought is what the brain does, and in the piece that part is left to the viewer. If the viewer moves, the pieces drift apart, and stray words keep passing through the background, appearing and fading without reaching anyone.</p>
+  <p>To anyone looking at it, the pieces seem random, but each set is secretly drawn from my own thoughts about things like music theory, soccer, black holes and the colours of nature. The words “exponential,” “curve” and “two” mean almost nothing on their own. To me, they come from the way I think of the Eiffel Tower, as two exponential curves joined together. That gap is the point of the piece: information that looks like it comes from nowhere always has a source, just not one that can be seen from where the viewer is standing.</p>
+  <h2>Conclusion</h2>
+  <p>My answer to how one might define the mind is that a mind is a point of contact between a physical system and a higher-dimensional space, one that already holds the information behind our thoughts and the information that shapes matter. The brain receives the part of that space it is tuned to and shapes it into ideas, while the space's own motion brings information into and out of reach. The layered reactions we can observe in brains, cells and flocks are real, and they are the cross-section we are able to see. This would explain why ideas arrive whole, why the same discovery can come to several people at once, and why matter seems to know how to organize itself.</p>
+  <h2>References</h2>
+  <ol class="refs">
+    <li>Abbott, E. A. (1884). <em>Flatland: A romance of many dimensions</em>. Seeley &amp; Co.</li>
+    <li>Bergson, H. (1911). <em>Matter and memory</em> (N. M. Paul &amp; W. S. Palmer, Trans.). George Allen &amp; Co. (Original work published 1896)</li>
+    <li>James, W. (1898). <em>Human immortality: Two supposed objections to the doctrine</em>. Houghton, Mifflin and Company.</li>
+    <li>Merton, R. K. (1961). Singletons and multiples in scientific discovery: A chapter in the sociology of science. <em>Proceedings of the American Philosophical Society, 105</em>(5), 470–486.</li>
+    <li>Poincaré, H. (1914). Mathematical creation. In <em>Science and method</em> (F. Maitland, Trans., pp. 46–63). Thomas Nelson and Sons. (Original work published 1908)</li>
+    <li>Smythies, J. R. (2003). Space, time and consciousness. <em>Journal of Consciousness Studies, 10</em>(3), 47–56.</li>
+    <li>Thompson, D. W. (1917). <em>On growth and form</em>. Cambridge University Press.</li>
+  </ol>
+  <p style="margin-top:48px;font:300 12px 'IBM Plex Mono',monospace"><a href="index.html">&larr; back to the portfolio</a></p>
+</article>
+<script>
+{
+/* ---------- PIECES ----------
+   This space only holds pieces of thoughts, never the thoughts themselves.
+   Each set is a scattered thought from one of my subjects. The words and phrases
+   are vague on purpose: on their own they barely mean anything.
+   The comment above each set is the hidden thought (only visible in the code). */
+const PIECES=[
+ // Paris: two exponential curves joined together
+ {words:["exponential","curve","two","join","rise","meet"], phrases:["toward each other","keeps rising"]},
+ // neutron stars: getting heavier by getting smaller
+ {words:["smaller","heavier","inward","pressed","spin","tight"], phrases:["less room","faster as it shrinks"]},
+ // pulsars: something perfectly regular from very far away
+ {words:["steady","interval","again","sweep","count","far"], phrases:["every time","right on time"]},
+ // soccer: a run that pulls a defender away to open space for someone else
+ {words:["decoy","pull","open","behind","late","run"], phrases:["for someone else","the space you leave"]},
+ // soccer: the moment before a shot when everything goes still
+ {words:["still","wait","angle","weight","low","follow"], phrases:["just before","all at once"]},
+ // nature colour: how stone turns darker and richer when it's wet
+ {words:["wet","darker","dry","stone","deeper","rain"], phrases:["after it rains","more than before"]},
+ // nature colour: leaves glowing when light comes through from behind
+ {words:["through","backlit","thin","yellow","glow","edge"], phrases:["from behind","lit inside"]},
+ // human behaviour: walking faster when someone is behind you
+ {words:["behind","pace","notice","faster","aware","step"], phrases:["without thinking","someone else there"]},
+ // human behaviour: agreeing just to avoid an awkward moment
+ {words:["nod","agree","silence","avoid","easier","smile"], phrases:["just to move on","not really"]},
+ // physics: orbiting is falling and missing
+ {words:["fall","around","miss","sideways","pull","keep"], phrases:["never lands","still falling"]},
+ // physics: you can't unmix something once it's mixed
+ {words:["mix","spread","back","once","undo","settle"], phrases:["only one way","can't go back"]},
+ // astrophysics: being made of material from old stars
+ {words:["inside","made","older","scattered","heavy","burned"], phrases:["came from somewhere","long before"]},
+ // astrophysics: the light you see is from the past
+ {words:["old","late","arrive","already","left","travel"], phrases:["before it got here","might not be there"]},
+ // black holes: a line you can't come back from
+ {words:["line","past","return","edge","cross","nothing"], phrases:["no way back","past a point"]},
+ // black holes: time slowing down near the edge
+ {words:["slower","stretch","frozen","wait","almost","thin"], phrases:["never quite","from the outside"]},
+ // music: the rests are part of the song
+ {words:["rest","gap","silence","hold","breath","between"], phrases:["where nothing is","the part you don't hear"]},
+ // music theory: a chord that wants to resolve
+ {words:["tension","lean","unfinished","home","step","resolve"], phrases:["wants to go","not there yet"]},
+ // music theory: the same few notes never running out of combinations
+ {words:["seven","again","rearrange","order","same","more"], phrases:["never runs out","different order"]},
+ // industrial design: a shape that tells you how to hold it
+ {words:["hand","hold","shape","thumb","obvious","grip"], phrases:["without being told","it just fits"]},
+ // industrial design: how a corner radius changes how something feels
+ {words:["corner","soft","radius","sharp","feel","round"], phrases:["a little rounder","before you notice"]}
+];
+
+/* ---------- PARTICLE FIELD (WebGL) ---------- */
+const cv=document.getElementById('c');
+const field=document.getElementById('field');
+const EMBED=document.documentElement.classList.contains('embed');
+const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+if(!gl){const h=document.getElementById('hint');h.textContent='this piece needs WebGL';h.classList.add('err');}
+const q=new URLSearchParams(location.search);
+const side=q.get('density')==='high'?1200:q.get('density')==='low'?450:800; // 800² ≈ 640k particles
+const noise=`vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+i=m289(i);vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+vec4 norm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
+const vs=`precision highp float;attribute vec2 g;attribute float s;
+uniform float t;uniform vec2 res;uniform vec2 view;uniform float offy;uniform vec2 ms;uniform float foc;uniform float pr;varying float b;varying float k;
+${noise}
+void main(){
+ vec2 base=g*1.3-.15; float a=res.x/res.y;
+ vec3 q=vec3(base.x*a*1.1,base.y*1.1,t*.045);
+ // large slow folds: the "cloth" — neighbours share almost the same displacement
+ vec2 d=vec2(snoise(q),snoise(q+vec3(17.3,9.1,3.7)))*.075;
+ d+=vec2(snoise(q*2.3+vec3(4.,1.,t*.05)),snoise(q*2.3+vec3(8.,3.,t*.05)))*.022;
+ vec2 px=(base+d)*res;
+ vec2 dm=px-ms; float dist=length(dm);
+ float inf=exp(-dist*dist/(2.*170.*170.))*foc;
+ vec2 dir=dm/(dist+.001); vec2 tg=vec2(-dir.y,dir.x);
+ px+=tg*inf*14.*smoothstep(0.,120.,dist);
+ float h=snoise(q*1.4+vec3(2.,5.,t*.03))*.5+.5;
+ b=(.18+.82*h*h)*(.55+.45*fract(s*91.7))*(1.-inf*.6); k=h;
+ gl_Position=vec4((px-vec2(0.,offy))/view*2.-1.,0.,1.); gl_Position.y=-gl_Position.y;
+ gl_PointSize=pr;
+}`;
+const fs=`precision mediump float;varying float b;varying float k;
+void main(){vec3 c=mix(vec3(.25,.32,.85),vec3(.65,.9,1.),k);gl_FragColor=vec4(c*b,.42*b);}`;
+function sh(type,src){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);
+ if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pg);gl.useProgram(pg);
+const N=side*side, G=new Float32Array(N*2), S=new Float32Array(N);
+for(let i=0;i<N;i++){const x=i%side,y=(i/side)|0;G[i*2]=(x+Math.random()*.9)/side;G[i*2+1]=(y+Math.random()*.9)/side;S[i]=Math.random()}
+function attr(name,data,size){const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+ const l=gl.getAttribLocation(pg,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0)}
+attr('g',G,2);attr('s',S,1);
+const U={};['t','res','view','offy','ms','foc','pr'].forEach(n=>U[n]=gl.getUniformLocation(pg,n));
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+let W=0,H=0,pr=1;
+let VH=0,OFF=0; // virtual full-screen height, and where the visible band starts in it
+function size(){pr=Math.min(devicePixelRatio||1,2);W=field.clientWidth;H=field.clientHeight;
+ let fullH=0;if(EMBED){try{fullH=parent.innerHeight}catch(e){}if(!fullH)fullH=Math.round(W/1.6)}
+ VH=Math.max(H,fullH||H);OFF=(VH-H)/2;cv.width=W*pr;cv.height=H*pr;gl.viewport(0,0,cv.width,cv.height)}
+addEventListener('resize',size);size();
+
+/* ---------- MIND (cursor) + IDLE ---------- */
+const mind=document.getElementById('mind'),hint=document.getElementById('hint'),layer=document.getElementById('layer');
+let mx=W/2,my=H/2,lastMove=performance.now(),focus=0,anchor=null,active=null,next=(Math.random()*PIECES.length)|0;
+const IDLE=900;
+function move(x,y){mx=x;my=y;mind.style.transform=`translate(${x}px,${y}px)`;
+ if(anchor&&Math.hypot(x-anchor.x,y-anchor.y)>8){dissolve()}
+ if(!anchor)lastMove=performance.now()}
+const rel=e=>{const r=field.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+addEventListener('pointermove',e=>move(...rel(e)));
+addEventListener('pointerdown',e=>move(...rel(e)));
+// in the home-page window, a click opens the full piece
+if(EMBED)field.addEventListener('click',()=>{
+ try{parent.postMessage({thoughtField:'open'},'*')}catch(e){}
+ if(parent===window)location.href='thought-field.html';
+});
+// leaving the field for the essay lets the current thought go
+let away=false;
+if(!EMBED)addEventListener('scroll',()=>{away=scrollY>H*.35;if(scrollY>40&&anchor)dissolve()},{passive:true});
+let visible=true;
+new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:0}).observe(field);
+move(mx,my);
+
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function place(el,x,y){el.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`}
+function piece(text,cls,A,r0,r1){
+ const el=document.createElement('div');el.className=cls;el.textContent=text;
+ el._a=rnd(0,6.283);el._r=rnd(r0,r1);
+ place(el,A.x+Math.cos(el._a)*el._r*1.5,A.y+Math.sin(el._a)*el._r*1.1*VY());
+ layer.appendChild(el);active.els.push(el);return el;
+}
+function settle(el,A,k){place(el,A.x+Math.cos(el._a)*el._r*k*1.3,A.y+Math.sin(el._a)*el._r*k*.9*VY())}
+// a short window squeezes the scatter vertically so pieces stay in view
+function VY(){return Math.min(1,H/640)}
+
+// One set of pieces gathers near the mind, lingers, then lets go and another set arrives.
+function think(){
+ hint.style.opacity=0;
+ const P=PIECES[next];next=(next+1+Math.floor(Math.random()*(PIECES.length-1)))%PIECES.length;
+ if(!anchor)anchor={x:mx,y:my};
+ const A=anchor;active={timers:[],els:[]};const act=active;mind.classList.add('rest');
+ const later=(fn,ms)=>act.timers.push(setTimeout(fn,ms));
+ // single words arrive first, scattered
+ const ws=P.words.map((w,i)=>{const el=piece(w,'frag',A,80,200);later(()=>{el.classList.add('on');settle(el,A,1)},300+i*rnd(280,450));return el});
+ // then plain phrases, while the words drift a little closer (some fade back out)
+ const t2=P.words.length*380+2600;
+ later(()=>{
+  ws.forEach(el=>{if(Math.random()<.35)el.classList.add('out');else settle(el,A,.8)});
+  P.phrases.forEach((p,i)=>{const el=piece(p,'frag phrase',A,50,140);later(()=>{el.classList.add('on');settle(el,A,1)},300+i*900)});
+ },t2);
+ // the pieces stay loose around the mind, never joining; then they let go
+ later(()=>{
+  act.els.forEach(el=>{el.classList.add('out');settle(el,A,1.5)});
+  setTimeout(()=>act.els.forEach(el=>el.remove()),2000);
+  if(active===act){active=null;lastMove=performance.now()-IDLE+1400}
+ },t2+P.phrases.length*900+6500);
+}
+function dissolve(){
+ anchor=null;mind.classList.remove('rest');lastMove=performance.now();
+ if(!active)return;const a=active;active=null;
+ a.timers.forEach(clearTimeout);a.els.forEach(el=>el.classList.add('out'));setTimeout(()=>a.els.forEach(el=>el.remove()),1800);
+}
+
+/* ---------- BACKGROUND DRIFT: stray words passing through the space ---------- */
+const STRAYS=[...new Set(PIECES.flatMap(p=>p.words))];
+const drifts=[];
+function stray(){
+ if(drifts.length>=38)return;
+ const d={x:rnd(0,W),y:rnd(0,H),vx:rnd(-6,6),vy:rnd(-5,5),born:performance.now(),life:rnd(5000,11000)};
+ if(anchor&&Math.hypot(d.x-anchor.x,d.y-anchor.y)<260)return; // keep the space near the mind clear
+ const el=document.createElement('div');el.className='drift';el.textContent=STRAYS[(Math.random()*STRAYS.length)|0];
+ layer.appendChild(el);d.el=el;drifts.push(d);requestAnimationFrame(()=>el.classList.add('on'));
+}
+setInterval(stray,420);
+function stepDrifts(now,dt){
+ for(let i=drifts.length-1;i>=0;i--){const d=drifts[i];
+  d.x+=d.vx*dt;d.y+=d.vy*dt;d.el.style.transform=`translate(${d.x}px,${d.y}px)`;
+  const near=anchor&&Math.hypot(d.x-anchor.x,d.y-anchor.y)<200;
+  if(!d.dying&&(now-d.born>d.life||near)){d.dying=now;d.el.classList.remove('on')}
+  if(d.dying&&now-d.dying>3200){d.el.remove();drifts.splice(i,1)}
+ }
+}
+
+/* ---------- LOOP ---------- */
+const t0=performance.now();let lastT=t0;
+function frame(now){
+ stepDrifts(now,Math.min((now-lastT)/1000,.1));lastT=now;
+ if(!active&&!away&&!document.hidden&&now-lastMove>IDLE)think();
+ focus+=((anchor?1:0)-focus)*(anchor?.012:.05);
+ if(!gl||!visible){requestAnimationFrame(frame);return}
+ gl.clearColor(.012,.016,.04,1);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.uniform1f(U.t,(now-t0)/1000);gl.uniform2f(U.res,W,VH);gl.uniform2f(U.view,W,H);gl.uniform1f(U.offy,OFF);gl.uniform2f(U.ms,mx,my+OFF);gl.uniform1f(U.foc,focus);gl.uniform1f(U.pr,pr);
+ gl.drawArrays(gl.POINTS,0,N);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
